@@ -26,7 +26,7 @@ class _MainShellPageState extends State<MainShellPage> {
 
   static const List<String> _titles = <String>[
     'Market Live',
-    'Watchlists',
+    'WatchLists',
     'Holdings',
     'Order Book',
   ];

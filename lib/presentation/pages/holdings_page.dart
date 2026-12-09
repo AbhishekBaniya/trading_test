@@ -48,8 +48,10 @@ class HoldingsPage extends StatelessWidget {
           }
 
           // Re-evaluates sort order reactively as ticks arrive or sort option changes
-          marketController.totalTicksProcessed.value;
-          final sortedList = portfolioController.sortedHoldings;
+          //marketController.totalTicksProcessed.value;
+          //final sortedList = portfolioController.sortedHoldings;
+
+          final sortedList = portfolioController.displayedHoldings;
 
           return Column(
             children: [

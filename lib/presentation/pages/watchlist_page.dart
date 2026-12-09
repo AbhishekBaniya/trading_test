@@ -40,6 +40,7 @@ class WatchlistPage extends StatelessWidget {
                   );
                   if (err != null) {
                     setState(() => errorText = err);
+                    //textController.dispose();
                   } else if (ctx.mounted) {
                     Navigator.pop(ctx);
                   }
@@ -69,7 +70,6 @@ class WatchlistPage extends StatelessWidget {
         );
       },
     );
-    textController.dispose();
   }
 
   Future<void> _showRenameWatchlistDialog(
@@ -111,6 +111,7 @@ class WatchlistPage extends StatelessWidget {
                       setState(() => errorText = err);
                     } else if (ctx.mounted) {
                       Navigator.pop(ctx);
+                      //textController.dispose();
                     }
                   },
                   child: const Text('Save'),
@@ -121,7 +122,6 @@ class WatchlistPage extends StatelessWidget {
         );
       },
     );
-    textController.dispose();
   }
 
   Future<void> _confirmDeleteWatchlist(

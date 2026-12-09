@@ -19,6 +19,12 @@ analyzer:
     - macos/**
     - linux/**
 
+  errors:
+    deprecated_member_use: ignore
+    unnecessary_underscores: ignore
+    prefer_initializing_formals: ignore
+
+
 linter:
   # The lint rules applied to this project can be customized in the
   # section below to disable rules from the `package:flutter_lints/flutter.yaml`

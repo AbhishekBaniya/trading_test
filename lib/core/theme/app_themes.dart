@@ -1,4 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+// Change line 1 from:
+// import 'package:material_ui/material_ui.dart';
+
+// To:
+import 'package:flutter/material.dart';
 import 'package:trading_021/core/theme/app_colors.dart';
 import 'package:trading_021/core/theme/app_typography.dart';
 
