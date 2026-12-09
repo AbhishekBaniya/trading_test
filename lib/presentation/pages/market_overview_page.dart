@@ -6,7 +6,7 @@ import 'package:trading_021/core/utils/currency_formatter.dart';
 import 'package:trading_021/core/utils/responsive_helper.dart';
 import 'package:trading_021/presentation/controllers/market_controller.dart';
 import 'package:trading_021/presentation/controllers/portfolio_controller.dart';
-import 'package:trading_021/presentation/pages/order_ticket_sheet.dart';
+import 'package:trading_021/presentation/pages/order_ticket_sheet_page.dart';
 import 'package:trading_021/presentation/widgets/price_flash_tile_widget.dart';
 
 class MarketOverviewPage extends StatelessWidget {
@@ -156,7 +156,8 @@ class MarketOverviewPage extends StatelessWidget {
                   return PriceFlashTileWidget(
                     key: ValueKey('market_$symbol'),
                     symbol: symbol,
-                    onTap: () => OrderTicketSheet.show(context, symbol: symbol),
+                    onTap: () =>
+                        OrderTicketSheetPage.show(context, symbol: symbol),
                   );
                 },
               ),

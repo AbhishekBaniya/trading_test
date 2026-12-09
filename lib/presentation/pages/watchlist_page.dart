@@ -3,11 +3,9 @@ import 'package:get/get.dart';
 import 'package:trading_021/core/utils/responsive_helper.dart';
 import 'package:trading_021/domain/entities/watchlist_entity.dart';
 import 'package:trading_021/presentation/controllers/watchlist_controller.dart';
-import 'package:trading_021/presentation/pages/order_ticket_sheet.dart';
+import 'package:trading_021/presentation/pages/order_ticket_sheet_page.dart';
 import 'package:trading_021/presentation/widgets/empty_state_widget.dart';
-import 'package:trading_021/presentation/widgets/price_flash_tile.dart';
 import 'package:trading_021/presentation/widgets/price_flash_tile_widget.dart';
-import 'package:trading_021/presentation/widgets/stock_picker_sheet.dart';
 import 'package:trading_021/presentation/widgets/stock_picker_sheet_widget.dart';
 
 class WatchlistPage extends StatelessWidget {
@@ -314,7 +312,7 @@ class WatchlistPage extends StatelessWidget {
                         showDragHandle: true,
                         dragIndex: index,
                         onTap: () =>
-                            OrderTicketSheet.show(context, symbol: symbol),
+                            OrderTicketSheetPage.show(context, symbol: symbol),
                         trailingWidget: IconButton(
                           tooltip: 'Remove from watchlist',
                           icon: const Icon(Icons.close_rounded, size: 18),
