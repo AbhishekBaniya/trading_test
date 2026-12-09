@@ -18,6 +18,8 @@ import 'package:trading_021/presentation/controllers/portfolio_controller.dart';
 import 'package:trading_021/presentation/controllers/watchlist_controller.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('Decimal Financial Math & Formatting', () {
     test('avoids floating-point drift on decimal multiplication and P&L', () {
       final holding = HoldingEntity(
@@ -88,6 +90,7 @@ void main() {
     });
 
     tearDown(() {
+      portfolioController.onClose();
       marketController.onClose();
     });
 
@@ -95,6 +98,7 @@ void main() {
       'executes BUY order, deducts exact balance, creates holding & persists',
       () async {
         feed.emitManualTick('INFY', overridePrice: Decimal.parse('1600.00'));
+        await Future<void>.delayed(Duration.zero);
 
         final order = await portfolioController.executeMarketOrder(
           symbol: 'INFY',
@@ -125,6 +129,8 @@ void main() {
         expect(restartedController.holdings.length, 1);
         expect(restartedController.holdings.first.symbol, 'INFY');
         expect(restartedController.orderHistory.length, 1);
+
+        restartedController.onClose();
       },
     );
 
@@ -132,6 +138,7 @@ void main() {
       'blocks BUY when order value exceeds available wallet balance',
       () async {
         feed.emitManualTick('TCS', overridePrice: Decimal.parse('4000.00'));
+        await Future<void>.delayed(Duration.zero);
 
         // 200 * 4000 = 8,00,000 > 5,00,000 balance
         expect(
@@ -149,6 +156,7 @@ void main() {
       'blocks SELL when quantity exceeds held shares and removes on 0 qty',
       () async {
         feed.emitManualTick('SBIN', overridePrice: Decimal.parse('800.00'));
+        await Future<void>.delayed(Duration.zero);
 
         await portfolioController.executeMarketOrder(
           symbol: 'SBIN',
@@ -172,6 +180,7 @@ void main() {
         );
 
         expect(portfolioController.holdings, isEmpty);
+        expect(portfolioController.displayedHoldings, isEmpty);
         expect(
           portfolioController.walletBalance.value,
           AppConstants.initialWalletBalance,
@@ -207,6 +216,9 @@ void main() {
         restarted.onInit();
         expect(restarted.activeWatchlist!.name, 'IT Leaders');
         expect(restarted.activeWatchlist!.symbols, ['INFY', 'TCS']);
+
+        restarted.onClose();
+        controller.onClose();
       },
     );
   });

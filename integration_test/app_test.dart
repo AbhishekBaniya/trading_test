@@ -7,6 +7,7 @@ import 'package:trading_021/app.dart';
 import 'package:trading_021/core/di/initial_binding.dart';
 import 'package:trading_021/core/services/notification_service.dart';
 import 'package:trading_021/presentation/controllers/market_controller.dart';
+import 'package:trading_021/presentation/pages/watchlist_page.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -26,19 +27,24 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
 
-      // Pause periodic ticks during deterministic UI assertions
+      // Pump a single frame and pause the periodic feed BEFORE calling pumpAndSettle
+      await tester.pump();
       Get.find<MarketController>().pauseFeed();
       await tester.pumpAndSettle();
 
-      // 1. Open Watchlist tab & verify preloaded watchlists
+      // 1. Open Watchlist tab & verify RELIANCE inside WatchlistPage
       await tester.tap(find.text('Watchlist'));
       await tester.pumpAndSettle();
-      expect(find.text('RELIANCE'), findsOneWidget);
+
+      final watchlistReliance = find.descendant(
+        of: find.byType(WatchlistPage),
+        matching: find.text('RELIANCE'),
+      );
+      expect(watchlistReliance, findsOneWidget);
 
       // 2. Tap RELIANCE in Watchlist to open Buy/Sell Ticket
-      await tester.tap(find.text('RELIANCE'));
+      await tester.tap(watchlistReliance);
       await tester.pumpAndSettle();
 
       // 3. Place BUY order for 4 shares
